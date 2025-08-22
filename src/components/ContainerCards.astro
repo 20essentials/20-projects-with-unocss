@@ -1,0 +1,240 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+// Función para generar un color random en formato hex
+function randomColor() {
+  return (
+    '#' +
+    Math.floor(Math.random() * 16777215)
+      .toString(16)
+      .padStart(6, '0')
+  );
+}
+
+// Función para generar un gradiente random de 3 colores
+function randomGradient() {
+  const angle = Math.floor(Math.random() * 360); // ángulo random
+  const color1 = randomColor();
+  const color2 = randomColor();
+  const color3 = randomColor();
+  const stop = Math.floor(Math.random() * 80) + 10; // % random entre 10 y 90
+
+  return `linear-gradient(${angle}deg, ${color1}, ${color2} ${stop}%, ${color3})`;
+}
+
+const arrayOfProjects = [
+  {
+    title: 'Sphere',
+    repoUrl: 'https://github.com/20essentials/project-000-548',
+    fotoname: 'n548.avif',
+    id: '001'
+  },
+  {
+    title: 'Zutilezza',
+    repoUrl: 'https://github.com/20essentials/project-000-485',
+    fotoname: 'n485.avif',
+    id: '002'
+  },
+  {
+    title: 'Splashi',
+    repoUrl: 'https://github.com/20essentials/project-000-558',
+    fotoname: 'n558.avif',
+    id: '003'
+  },
+  {
+    title: 'Ultrasaurus',
+    repoUrl: 'https://github.com/20essentials/project-000-459',
+    fotoname: 'n459.avif',
+    id: '004'
+  },
+  {
+    title: 'Quedada',
+    repoUrl: 'https://github.com/20essentials/project-000-573',
+    fotoname: 'n573.avif',
+    id: '005'
+  },
+  {
+    title: 'Reter',
+    repoUrl: 'https://github.com/20essentials/project-000-469',
+    fotoname: 'n469.avif',
+    id: '006'
+  },
+  {
+    title: 'Atolon',
+    repoUrl: 'https://github.com/20essentials/project-000-580',
+    fotoname: 'n580.avif',
+    id: '007'
+  },
+  {
+    title: 'Rain',
+    repoUrl: 'https://github.com/20essentials/project-000-478',
+    fotoname: 'n478.avif',
+    id: '008'
+  },
+  {
+    title: 'Tumba',
+    repoUrl: 'https://github.com/20essentials/project-000-493',
+    fotoname: 'n493.avif',
+    id: '009'
+  },
+  {
+    title: 'Stan',
+    repoUrl: 'https://github.com/20essentials/project-000-530',
+    fotoname: 'n530.avif',
+    id: '010'
+  },
+  {
+    title: 'Zemless',
+    repoUrl: 'https://github.com/20essentials/project-000-464',
+    fotoname: 'n464.avif',
+    id: '011'
+  },
+  {
+    title: 'Bandas Diagonales',
+    repoUrl: 'https://github.com/20essentials/project-000-519',
+    fotoname: 'n519.avif',
+    id: '012'
+  },
+  {
+    title: 'Ruleta',
+    repoUrl: 'https://github.com/20essentials/project-000-587',
+    fotoname: 'n587.avif',
+    id: '013'
+  },
+  {
+    title: 'Kimin no Nawa',
+    repoUrl: 'https://github.com/20essentials/project-000-593',
+    fotoname: 'n593.avif',
+    id: '014'
+  },
+  {
+    title: 'Dark Mode',
+    repoUrl: 'https://github.com/20essentials/project-000-470',
+    fotoname: 'n470.avif',
+    id: '015'
+  },
+  {
+    title: 'Tab Follow',
+    repoUrl: 'https://github.com/20essentials/project-000-602',
+    fotoname: 'n602.avif',
+    id: '016'
+  },
+  {
+    title: 'Gradient Loader',
+    repoUrl: 'https://github.com/20essentials/project-000-607',
+    fotoname: 'n607.avif',
+    id: '017'
+  },
+  {
+    title: 'Bento Grid',
+    repoUrl: 'https://github.com/20essentials/project-000-614',
+    fotoname: 'n614.avif',
+    id: '018'
+  },
+  {
+    title: 'Poll',
+    repoUrl: 'https://github.com/20essentials/project-000-471',
+    fotoname: 'n471.avif',
+    id: '019'
+  },
+  {
+    title: 'Mancha',
+    repoUrl: 'https://github.com/20essentials/project-000-566',
+    fotoname: 'n566.avif',
+    id: '020'
+  }
+];
+
+const arrayOfSrc = arrayOfProjects.map((pro, i) => {
+  return {
+    href: pro.repoUrl,
+    gradient: randomGradient(),
+    ...pro
+  };
+});
+---
+
+{
+  Array.from({ length: 4 }, (_, index) => {
+    return (
+      <section class='am-section'>
+        {arrayOfSrc
+          .slice(index * 5, index * 5 + 5)
+          .map(({ href, gradient, fotoname }, i) => (
+            <a class='slide' href={href} style={{ '--gradient': gradient }}>
+              <ouput class='am-repo'>{index * 5 + i + 1}</ouput>
+              <img
+                class='am-img'
+                src={baseUrl(`/assets/${fotoname}`)}
+                alt='Img'
+              />
+            </a>
+          ))}
+      </section>
+    );
+  })
+}
+
+<style is:global>
+  .am-section {
+    min-height: 100vh;
+    display: flex;
+    scroll-snap-align: center;
+
+    .slide {
+      border: 0.1vmax solid black;
+      font-size: 5vmax;
+      background-image: var(--gradient);
+      mix-blend-mode: difference;
+      width: 20%;
+      position: relative;
+
+      .am-img {
+        position: absolute;
+        width: 80%;
+        height: 80%;
+        object-fit: cover;
+        left: 50%;
+        top: 45%;
+        transform: translate(-50%, -50%);
+        border-radius: 1.2vmax;
+
+        @media (width <= 1111px) and (orientation: portrait) {
+          width: 95%;
+          height: 90%;
+          top: 50%;
+        }
+      }
+
+      .am-repo {
+        text-decoration: none;
+        color: transparent;
+        text-shadow: 0 0 1px #000;
+        z-index: 5;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 4vmax;
+        bottom: 1.2vmax;
+
+        @media (width <= 1111px) and (orientation: portrait) {
+          display: none;
+        }
+      }
+    }
+
+    @media (width <= 1111px) and (orientation: portrait) {
+      flex-direction: column;
+
+      .slide {
+        height: 20vh;
+        width: 100%;
+      }
+    }
+
+    * {
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+  }
+</style>
